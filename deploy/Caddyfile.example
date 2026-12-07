@@ -1,0 +1,9 @@
+# Automatic HTTPS + WSS reverse proxy via Caddy 2.
+#
+# If you do NOT own a domain, use your EC2 Public IPv4 with dashes + .sslip.io
+# Example: 54.210.12.34 -> 54-210-12-34.sslip.io
+# Otherwise replace with your own domain (e.g. status.example.com).
+
+YOUR-EC2-IP-WITH-DASHES.sslip.io {
+    reverse_proxy 127.0.0.1:3000
+}

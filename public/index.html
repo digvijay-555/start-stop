@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#111827" id="meta-theme-color" />
+    <title>Start / Stop</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app">
+      <!-- Home View: Join by Room ID or Create Room -->
+      <section id="view-home" class="view view-home" hidden>
+        <div class="home-card">
+          <h1 class="home-title">Start / Stop</h1>
+
+          <form id="join-form" class="join-form" novalidate>
+            <label for="room-input" class="field-label">Join with Room ID</label>
+            <div class="join-row">
+              <input
+                id="room-input"
+                name="roomId"
+                type="text"
+                class="room-input"
+                placeholder="e.g. 7K9P2M"
+                maxlength="16"
+                autocomplete="off"
+                autocapitalize="characters"
+                spellcheck="false"
+                inputmode="text"
+                required
+              />
+              <button type="submit" id="btn-join" class="btn btn-primary">Join</button>
+            </div>
+            <p id="join-error" class="error-text" role="alert" hidden></p>
+          </form>
+
+          <div class="divider"><span>or</span></div>
+
+          <button type="button" id="btn-create" class="btn btn-secondary">
+            Create Room (Host)
+          </button>
+          <p id="create-error" class="error-text" role="alert" hidden></p>
+        </div>
+      </section>
+
+      <!-- Host View: Exclusive START (Green) and STOP (Red) buttons -->
+      <section id="view-host" class="view view-host" hidden>
+        <header class="top-bar">
+          <div class="top-bar__group">
+            <span class="room-tag">Room <strong id="host-room-id"></strong></span>
+            <button type="button" id="btn-copy-id" class="mini-btn" title="Copy Room ID">
+              Copy ID
+            </button>
+            <button type="button" id="btn-copy-link" class="mini-btn" title="Copy Viewer Link">
+              Copy Link
+            </button>
+          </div>
+          <div class="top-bar__group">
+            <span id="host-viewer-count" class="viewer-count">0 watching</span>
+            <span id="host-conn-badge" class="conn-badge" data-state="connecting">Connecting</span>
+          </div>
+        </header>
+
+        <div id="host-reconnect-banner" class="reconnect-banner" role="status" hidden>
+          Reconnecting…
+        </div>
+
+        <main class="host-controls">
+          <button
+            type="button"
+            id="btn-start"
+            class="control-btn control-btn--start"
+            aria-pressed="false"
+          >
+            <span class="control-btn__label">START</span>
+            <span id="start-active-tag" class="control-btn__badge" hidden>ACTIVE</span>
+          </button>
+
+          <button
+            type="button"
+            id="btn-stop"
+            class="control-btn control-btn--stop"
+            aria-pressed="true"
+          >
+            <span class="control-btn__label">STOP</span>
+            <span id="stop-active-tag" class="control-btn__badge">ACTIVE</span>
+          </button>
+        </main>
+      </section>
+
+      <!-- Viewer View: Read-only full-screen Green or Red status -->
+      <section id="view-viewer" class="view view-viewer" data-status="STOP" hidden>
+        <header class="top-bar top-bar--overlay">
+          <span class="room-tag">Room <strong id="viewer-room-id"></strong></span>
+          <span id="viewer-conn-badge" class="conn-badge" data-state="connecting">Connecting</span>
+        </header>
+
+        <div id="viewer-reconnect-banner" class="reconnect-banner" role="status" hidden>
+          Reconnecting… status may be outdated
+        </div>
+
+        <main class="viewer-stage" aria-live="polite">
+          <div id="viewer-status-text" class="viewer-status-text">STOP</div>
+        </main>
+      </section>
+
+      <!-- Room Not Found View -->
+      <section id="view-not-found" class="view view-home" hidden>
+        <div class="home-card">
+          <h1 class="home-title">Room not found</h1>
+          <p class="muted-text">Check the Room ID or ask the host for a new room.</p>
+          <button type="button" id="btn-back-home" class="btn btn-primary">Back to Home</button>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
